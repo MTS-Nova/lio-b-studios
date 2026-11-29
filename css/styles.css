@@ -1,15 +1,12 @@
-/*
--------------------------------------------------------------------------------------------------------
-TEKNOTECH SERVICES dueños, creadores y editores absolutos de este software
-esta completamente PROHIBIDO la venta, modificación o cualquier movimiento de este software sin 
-permiso de TEKNOTECH SERVICES
--------------------------------------------------------------------------------------------------------
-*/
 
 /* ============================================
    Lio B Studios — Landing Page Styles
    Light Green Theme (Manual de Marca)
    Optimizado para rendimiento y SEO
+   ============================================ */
+
+/* ============================================
+   Rest of existing styles
    ============================================ */
 
 /* === 1. Reset & Variables === */
@@ -20,7 +17,6 @@ permiso de TEKNOTECH SERVICES
   padding: 0;
   box-sizing: border-box;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 :root {
   /* Colores del Manual de Marca */
@@ -58,7 +54,6 @@ permiso de TEKNOTECH SERVICES
   --container-max: 1200px;
   --header-height: 80px;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 html {
   scroll-behavior: smooth;
@@ -82,7 +77,6 @@ body {
 section {
   overflow-x: hidden;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 img {
   max-width: 100%;
@@ -99,7 +93,6 @@ a {
 ul {
   list-style: none;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 /* === 2. Container === */
 .container {
@@ -121,7 +114,6 @@ ul {
   display: block;
   text-align: center;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .section-title {
   font-family: var(--font-title);
@@ -132,7 +124,6 @@ ul {
   color: var(--negro-grafito);
   text-align: center;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .section-subtitle {
   font-size: 1.05rem;
@@ -142,7 +133,6 @@ ul {
   margin: 0 auto;
   text-align: center;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .center {
   text-align: center;
@@ -151,7 +141,6 @@ ul {
 .highlight {
   color: #2d5016;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 /* === 4. Header === */
 .header {
@@ -166,7 +155,6 @@ ul {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .header.scrolled {
   background: rgba(232, 245, 233, 0.98);
@@ -185,7 +173,6 @@ ul {
   padding: 0 24px;
   position: relative;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .logo {
   display: flex;
@@ -193,7 +180,6 @@ ul {
   gap: 12px;
   z-index: 1001;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .logo-img {
   height: 60px;
@@ -209,7 +195,6 @@ ul {
   left: 50%;
   transform: translateX(-50%);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .nav-link {
   font-family: var(--font-title);
@@ -221,7 +206,6 @@ ul {
   position: relative;
   padding: 4px 0;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .nav-link::after {
   content: '';
@@ -233,13 +217,11 @@ ul {
   background: #2d5016;
   transition: width var(--transition-smooth);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .nav-link:hover::after,
 .nav-link.active::after {
   width: 100%;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .nav-link:hover {
   color: #2d5016;
@@ -257,7 +239,6 @@ ul {
   background: var(--verde-lima);
   color: #1a1f16;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 /* === 5. Menu Toggle === */
 .menu-toggle {
@@ -273,7 +254,6 @@ ul {
   z-index: 1001;
   gap: 0;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .hamburger {
   width: 28px;
@@ -283,7 +263,6 @@ ul {
   transition: all var(--transition-fast);
   border-radius: 2px;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .hamburger::before,
 .hamburger::after {
@@ -296,7 +275,6 @@ ul {
   transition: all var(--transition-fast);
   border-radius: 2px;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .hamburger::before {
   top: -10px;
@@ -305,7 +283,6 @@ ul {
 .hamburger::after {
   top: 10px;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .menu-toggle.active .hamburger {
   background: transparent;
@@ -320,7 +297,6 @@ ul {
   top: 0;
   transform: rotate(-45deg);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 /* === 6. Hero Section === */
 .hero {
@@ -331,7 +307,6 @@ ul {
   overflow: hidden;
   background: #1a1f16;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .hero-bg {
   position: absolute;
@@ -347,7 +322,6 @@ ul {
   transform: scale(1.05);
   will-change: transform;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .hero-overlay {
   position: absolute;
@@ -360,7 +334,6 @@ ul {
   );
   z-index: 1;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .grain-overlay {
   position: absolute;
@@ -372,7 +345,6 @@ ul {
   background-repeat: repeat;
   background-size: 200px;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .hero-content {
   position: relative;
@@ -382,7 +354,6 @@ ul {
   padding: 0 24px;
   padding-top: calc(var(--header-height) + 50px);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .hero-badge {
   display: inline-flex;
@@ -400,7 +371,6 @@ ul {
   margin-bottom: 32px;
   animation: fadeInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .hero-title {
   font-family: var(--font-title);
@@ -411,7 +381,6 @@ ul {
   color: #ffffff;
   animation: fadeInUp 0.8s 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .hero-logo-img {
   max-width: clamp(280px, 40vw, 450px);
@@ -420,7 +389,6 @@ ul {
   display: block;
   margin-bottom: 24px;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .hero-tagline {
   font-family: var(--font-title);
@@ -433,7 +401,6 @@ ul {
   position: relative;
   z-index: 10;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .hero-collab {
   display: flex;
@@ -444,7 +411,6 @@ ul {
   position: relative;
   z-index: 10;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .hero-collab-logo {
   height: 180px;
@@ -452,7 +418,6 @@ ul {
   object-fit: contain;
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .hero-collab-x {
   font-family: var(--font-title);
@@ -469,7 +434,6 @@ ul {
   margin-bottom: 20px;
   gap: 20px;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .hero-portrait {
   position: absolute;
@@ -479,7 +443,6 @@ ul {
   height: 100%;
   z-index: 5;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .hero-portrait img {
   width: 100%;
@@ -494,7 +457,6 @@ ul {
   background: linear-gradient(to right, #1a1f16 0%, rgba(26, 31, 22, 0.4) 40%, transparent 80%);
   z-index: 6;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .hero-description {
   font-size: 1.05rem;
@@ -504,7 +466,6 @@ ul {
   margin-bottom: 48px;
   animation: fadeInUp 0.8s 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .hero-buttons {
   display: flex;
@@ -515,7 +476,6 @@ ul {
   position: relative;
   z-index: 10;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 /* === 7. Buttons === */
 .btn {
@@ -534,7 +494,6 @@ ul {
   cursor: pointer;
   transition: all var(--transition-smooth);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .btn-primary {
   background: var(--verde-lima);
@@ -542,7 +501,6 @@ ul {
   font-weight: 800;
   box-shadow: 0 4px 15px rgba(188, 253, 100, 0.4);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .btn-primary:hover {
   background: #a8e660;
@@ -555,7 +513,6 @@ ul {
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.4);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .btn-outline:hover {
   border-color: var(--verde-lima);
@@ -576,7 +533,6 @@ ul {
   align-items: center;
   gap: 8px;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .scroll-indicator span {
   font-family: var(--font-title);
@@ -593,7 +549,6 @@ ul {
   background: linear-gradient(to bottom, #2d5016, transparent);
   animation: scrollPulse 2s ease-in-out infinite;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 /* === 9. Historia Section === */
 .historia {
@@ -601,7 +556,6 @@ ul {
   background: var(--bg-secondary);
   position: relative;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .historia-grid {
   display: grid;
@@ -631,7 +585,6 @@ ul {
   line-height: 1.8;
   margin-bottom: 20px;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .historia-text {
   font-size: 0.95rem;
@@ -649,14 +602,12 @@ ul {
   color: var(--negro-grafito);
   line-height: 1.7;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .image-frame {
   position: relative;
   border-radius: 12px;
   overflow: hidden;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .image-frame-no-bg {
   background: var(--bg-card);
@@ -665,7 +616,6 @@ ul {
   align-items: center;
   justify-content: center;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .historia-img {
   width: 80%;
@@ -688,14 +638,12 @@ ul {
   letter-spacing: 0.5px;
   text-align: center;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 /* === 10. Timeline Section === */
 .timeline-section {
   padding: 70px 0;
   background: var(--bg-primary);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .timeline {
   position: relative;
@@ -711,7 +659,6 @@ ul {
   width: 2px;
   background: linear-gradient(to bottom, #2d5016, rgba(45, 80, 22, 0.1));
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .timeline-item {
   position: relative;
@@ -721,7 +668,6 @@ ul {
 .timeline-item:last-child {
   padding-bottom: 0;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .timeline-dot {
   position: absolute;
@@ -735,7 +681,6 @@ ul {
   transition: all var(--transition-smooth);
   z-index: 1;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .timeline-dot.active {
   background: #2d5016;
@@ -750,7 +695,6 @@ ul {
   transition: all var(--transition-smooth);
   box-shadow: var(--shadow-sm);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .timeline-content:hover {
   border-color: var(--border-hover);
@@ -767,7 +711,6 @@ ul {
   color: #2d5016;
   margin-bottom: 8px;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .timeline-title {
   font-family: var(--font-title);
@@ -775,7 +718,6 @@ ul {
   font-weight: 700;
   color: var(--negro-grafito);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 /* === 11. Proyectos Section === */
 .proyectos {
@@ -789,7 +731,6 @@ ul {
   gap: 28px;
   margin-top: 48px;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .project-card {
   position: relative;
@@ -804,14 +745,12 @@ ul {
   display: flex;
   flex-direction: column;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .project-card:hover {
   transform: translateY(-8px);
   border-color: var(--border-hover);
   box-shadow: var(--shadow-lg), 0 0 30px rgba(139, 207, 100, 0.1);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .project-image {
   position: relative;
@@ -829,7 +768,6 @@ ul {
   object-position: center center;
   transition: transform var(--transition-smooth);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .project-card:hover .project-image img {
   transform: scale(1.08);
@@ -841,7 +779,6 @@ ul {
   background: linear-gradient(to top, rgba(42, 48, 32, 0.8) 0%, transparent 50%);
   z-index: 1;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .project-tag {
   position: absolute;
@@ -858,7 +795,6 @@ ul {
   text-transform: uppercase;
   color: #1a1f16;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .project-info {
   padding: 24px;
@@ -876,7 +812,6 @@ ul {
   margin-bottom: 8px;
   color: var(--negro-grafito);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .project-desc {
   font-size: 0.88rem;
@@ -885,7 +820,6 @@ ul {
   margin-bottom: 16px;
   flex: 1;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .project-links {
   display: flex;
@@ -903,13 +837,11 @@ ul {
   gap: 6px;
   transition: all var(--transition-fast);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .project-link:hover {
   color: #1a3a0a;
   gap: 10px;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 /* === 12. Video Section === */
 .video-section {
@@ -925,7 +857,6 @@ ul {
 .video-container video {
   cursor: pointer;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .video-wrapper {
   position: relative;
@@ -937,7 +868,6 @@ ul {
   box-shadow: var(--shadow-lg);
   background: #000;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .video-player {
   width: 100%;
@@ -950,7 +880,6 @@ ul {
   cursor: pointer;
   overflow: hidden;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .video-thumbnail {
   width: 100%;
@@ -962,7 +891,6 @@ ul {
 .video-placeholder:hover .video-thumbnail {
   transform: scale(1.05);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .video-overlay {
   position: absolute;
@@ -974,7 +902,6 @@ ul {
   opacity: 0;
   transition: opacity var(--transition-smooth);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .video-placeholder:hover .video-overlay {
   opacity: 1;
@@ -996,7 +923,6 @@ ul {
   transition: all var(--transition-smooth);
   box-shadow: 0 4px 30px rgba(188, 253, 100, 0.4);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .video-placeholder:hover .video-play-btn {
   transform: translate(-50%, -50%) scale(1.1);
@@ -1010,7 +936,6 @@ ul {
   color: #ffffff;
   letter-spacing: 1px;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .video-note {
   display: none;
@@ -1061,7 +986,6 @@ ul {
   margin-top: 48px;
   justify-items: center;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .gallery-item {
   position: relative;
@@ -1072,7 +996,6 @@ ul {
   box-shadow: var(--shadow-sm);
   transition: all var(--transition-smooth);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .gallery-item:hover {
   box-shadow: var(--shadow-lg);
@@ -1086,7 +1009,6 @@ ul {
   padding: 16px;
   transition: transform var(--transition-smooth);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .gallery-item:hover img {
   transform: scale(1.08);
@@ -1107,7 +1029,6 @@ ul {
   opacity: 0;
   transition: opacity var(--transition-smooth);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .gallery-item:hover .gallery-overlay {
   opacity: 1;
@@ -1120,7 +1041,6 @@ ul {
   color: #1a1f16;
   margin-bottom: 4px;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .gallery-subtitle {
   font-size: 0.85rem;
@@ -1140,7 +1060,6 @@ ul {
   gap: 60px;
   align-items: start;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .mision-quote {
   border-left: 3px solid var(--verde-lima);
@@ -1151,7 +1070,6 @@ ul {
   color: var(--negro-grafito);
   line-height: 1.7;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .mision-text {
   font-size: 0.95rem;
@@ -1163,7 +1081,6 @@ ul {
   display: grid;
   gap: 20px;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .mision-card {
   background: var(--bg-card);
@@ -1172,7 +1089,6 @@ ul {
   padding: 28px;
   transition: all var(--transition-smooth);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .mision-card:hover {
   border-color: var(--border-hover);
@@ -1191,13 +1107,11 @@ ul {
   margin-bottom: 16px;
   color: #1a1f16;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .mision-card-icon svg {
   stroke: #1a1f16;
   fill: none;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .mision-card-title {
   font-family: var(--font-title);
@@ -1212,7 +1126,6 @@ ul {
   color: #555555;
   line-height: 1.7;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 /* === 16. Inspiraciones Section === */
 .inspiraciones {
@@ -1228,7 +1141,6 @@ ul {
   margin-bottom: 40px;
   color: var(--negro-grafito);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .inspiraciones-grid {
   display: grid;
@@ -1248,7 +1160,6 @@ ul {
   transition: all var(--transition-smooth);
   box-shadow: var(--shadow-sm);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .inspiracion-item:hover {
   border-color: var(--border-hover);
@@ -1268,13 +1179,11 @@ ul {
   background: rgba(45, 80, 22, 0.15);
   color: #2d5016;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .inspiracion-icon svg {
   stroke: #2d5016;
   fill: none;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .inspiracion-name {
   font-family: var(--font-title);
@@ -1288,7 +1197,6 @@ ul {
   padding: 80px 0;
   background: var(--bg-secondary);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .contacto-grid {
   display: grid;
@@ -1306,14 +1214,12 @@ ul {
   transition: all var(--transition-smooth);
   box-shadow: var(--shadow-sm);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .contacto-card:hover {
   border-color: var(--border-hover);
   transform: translateY(-6px);
   box-shadow: var(--shadow-lg);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .contacto-icon {
   width: 64px;
@@ -1326,7 +1232,6 @@ ul {
   font-size: 1.5rem;
   color: #ffffff;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .youtube-icon {
   background: linear-gradient(135deg, #ff0000, #cc0000);
@@ -1339,7 +1244,6 @@ ul {
 .cinefox-icon {
   background: linear-gradient(135deg, #8B6914, #a67c2e, #c9983a);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .whatsapp-icon {
   background: linear-gradient(135deg, #25D366, #128C7E);
@@ -1350,7 +1254,6 @@ ul {
   height: 36px;
   object-fit: contain;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .contacto-card-title {
   font-family: var(--font-title);
@@ -1366,7 +1269,6 @@ ul {
   line-height: 1.7;
   margin-bottom: 20px;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 /* === 18. Footer === */
 .footer {
@@ -1381,7 +1283,6 @@ ul {
   align-items: center;
   text-align: center;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .footer-logo-img {
   height: 80px;
@@ -1390,7 +1291,6 @@ ul {
   opacity: 1;
   display: block;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .footer-tagline {
   font-family: var(--font-title);
@@ -1401,7 +1301,6 @@ ul {
   color: var(--verde-lima);
   margin-bottom: 12px;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .footer-phrase {
   font-style: italic;
@@ -1416,7 +1315,6 @@ ul {
   gap: 16px;
   margin-bottom: 40px;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .footer-socials a {
   width: 44px;
@@ -1431,7 +1329,6 @@ ul {
   transition: all var(--transition-smooth);
   cursor: pointer;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .footer-socials a:hover {
   background: var(--verde-lima);
@@ -1440,7 +1337,6 @@ ul {
   transform: translateY(-3px);
   box-shadow: 0 6px 20px rgba(188, 253, 100, 0.3);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .footer-copyright {
   font-size: 0.8rem;
@@ -1461,13 +1357,11 @@ ul {
   visibility: hidden;
   transition: all var(--transition-smooth);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .lightbox.active {
   opacity: 1;
   visibility: visible;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .lightbox-close {
   position: absolute;
@@ -1486,7 +1380,6 @@ ul {
   justify-content: center;
   transition: all var(--transition-fast);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .lightbox-close:hover {
   background: var(--verde-lima);
@@ -1501,7 +1394,6 @@ ul {
   transform: scale(0.9);
   transition: transform var(--transition-smooth);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .lightbox.active .lightbox-img {
   transform: scale(1);
@@ -1518,7 +1410,6 @@ ul {
     transform: translateY(0);
   }
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 @keyframes fadeIn {
   from {
@@ -1528,7 +1419,6 @@ ul {
     opacity: 1;
   }
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 @keyframes scrollPulse {
   0% {
@@ -1547,7 +1437,6 @@ ul {
     transform-origin: bottom;
   }
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 /* === 21. Reveal Animation === */
 .reveal {
@@ -1561,7 +1450,6 @@ ul {
   opacity: 1;
   transform: translateY(0);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 /* === 22. Galería de Proyectos === */
 .galeria-proyectos {
@@ -1576,7 +1464,6 @@ ul {
   margin-top: 48px;
   justify-items: center;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .galeria-item {
   position: relative;
@@ -1593,7 +1480,6 @@ ul {
   transform: translateY(-6px);
   box-shadow: var(--shadow-lg);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .galeria-item img {
   width: 100%;
@@ -1605,7 +1491,6 @@ ul {
 .galeria-item:hover img {
   transform: scale(1.03);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .galeria-overlay {
   position: absolute;
@@ -1618,7 +1503,6 @@ ul {
   opacity: 0;
   transition: opacity var(--transition-smooth);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .galeria-item:hover .galeria-overlay {
   opacity: 1;
@@ -1633,7 +1517,6 @@ ul {
   color: var(--verde-lima);
   margin-bottom: 8px;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .galeria-title {
   font-family: var(--font-title);
@@ -1641,7 +1524,6 @@ ul {
   font-weight: 700;
   color: #ffffff;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 /* === 23. Calificación === */
 .calificacion {
@@ -1659,7 +1541,6 @@ ul {
   justify-content: center;
   gap: 16px;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .star {
   font-size: 3.5rem;
@@ -1672,14 +1553,12 @@ ul {
   position: relative;
   line-height: 1;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .star:hover {
   color: var(--verde-lima);
   transform: scale(1.3) rotate(10deg);
   text-shadow: 0 0 30px rgba(188, 253, 100, 0.5);
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .star.active {
   color: var(--verde-lima);
@@ -1693,7 +1572,6 @@ ul {
   50% { transform: scale(1.4) rotate(15deg); }
   100% { transform: scale(1.15); }
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 .rating-text {
   margin-top: 24px;
@@ -1704,7 +1582,6 @@ ul {
   min-height: 30px;
   letter-spacing: 0.5px;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 /* === 24. Responsive === */
 @media (max-width: 1024px) {
@@ -1733,7 +1610,6 @@ ul {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 @media (max-width: 768px) {
   .header {
@@ -1926,7 +1802,6 @@ ul {
     font-size: 2.5rem;
   }
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
 @media (max-width: 480px) {
   .hero-content {
@@ -2118,60 +1993,35 @@ ul {
     height: 100px;
   }
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
-/* === 25. Marca de agua === */
-.watermark {
+/* === Marca de agua MTS Nova === */
+.mts-watermark {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 1;
-  opacity: 0.12;
-  pointer-events: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  filter: grayscale(100%);
-}
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
-
-.watermark-logo {
-  width: 60px;
-  height: auto;
-  opacity: 0.7;
-}
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
-
-.watermark-text {
-  font-family: var(--font-body);
-  font-size: 0.5rem;
-  color: #555;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  white-space: nowrap;
-}
-
-/* Marca de agua estilo Windows */
-.watermark-windows {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
+  bottom: 14px;
+  right: 14px;
   z-index: 9999;
   pointer-events: none;
-  display: flex;
-  align-items: center;
-  transform: translateZ(0);
-  will-change: transform;
+  line-height: 0;
+  opacity: 0.4;
 }
-/* TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion. */
 
-.watermark-windows-logo {
-  width: 50px;
-  height: 50px;
+.mts-watermark-img {
+  width: 34px;
+  height: 34px;
   object-fit: contain;
-  border-radius: 2px;
-  opacity: 0.5;
+  border-radius: 4px;
+}
+
+@media (max-width: 480px) {
+  .mts-watermark {
+    bottom: 10px;
+    right: 10px;
+    opacity: 0.34;
+  }
+  .mts-watermark-img {
+    width: 28px;
+    height: 28px;
+  }
 }
 
 /* === Accessibility: Reduced Motion === */

@@ -1,4 +1,3 @@
-// TEKNOTECH SERVICES - Creadores y Dueños de este Software
 
 const http = require('http');
 const fs = require('fs');
@@ -11,7 +10,6 @@ const MIME = {
   '.js': 'application/javascript',
   '.mp4': 'video/mp4',
   '.png': 'image/png',
-// TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion.
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.gif': 'image/gif',
@@ -23,8 +21,8 @@ const MIME = {
 };
 
 const server = http.createServer((req, res) => {
-// TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion.
-  let filePath = path.join(__dirname, req.url === '/' ? 'index.html' : req.url);
+  const urlPath = decodeURIComponent(req.url);
+  let filePath = path.join(__dirname, urlPath === '/' ? 'index.html' : urlPath);
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME[ext] || 'application/octet-stream';
 
@@ -37,7 +35,6 @@ const server = http.createServer((req, res) => {
 
     // Support range requests for video
     if (ext === '.mp4' && req.headers.range) {
-// TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion.
       const stat = fs.statSync(filePath);
       const range = req.headers.range;
       const parts = range.replace(/bytes=/, '').split('-');
@@ -49,7 +46,6 @@ const server = http.createServer((req, res) => {
         'Content-Range': `bytes ${start}-${end}/${stat.size}`,
         'Accept-Ranges': 'bytes',
         'Content-Length': chunksize,
-// TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion.
         'Content-Type': contentType,
       });
 
@@ -62,6 +58,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-// TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion.
   console.log(`Servidor corriendo en http://localhost:${PORT}`);
 });

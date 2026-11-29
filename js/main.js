@@ -1,4 +1,3 @@
-// TEKNOTECH SERVICES - Creadores y Dueños de este Software
 
 // Lio B Studios - Landing Page JavaScript
 // Light Green Theme
@@ -29,7 +28,6 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
     }
-// TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion.
 
     // ============================================
     // HEADER SCROLL EFFECT
@@ -61,7 +59,6 @@ document.addEventListener('DOMContentLoaded', function() {
     // ============================================
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
-// TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion.
             e.preventDefault();
             const target = document.querySelector(this.getAttribute('href'));
             if (target) {
@@ -73,7 +70,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     top: offsetPosition,
                     behavior: 'smooth'
                 });
-// TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion.
             }
         });
     });
@@ -88,7 +84,6 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }, {
-// TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion.
         threshold: 0.1,
         rootMargin: '0px 0px -60px 0px'
     });
@@ -127,7 +122,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     document.querySelectorAll('.gallery-item').forEach(item => {
         item.addEventListener('click', function() {
-// TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion.
             const img = this.querySelector('img');
             if (img && lightbox && lightboxImg) {
                 lightboxImg.src = img.src;
@@ -203,7 +197,6 @@ document.addEventListener('DOMContentLoaded', function() {
     var tagline = document.querySelector('.hero-tagline');
     if (tagline) {
         var text = tagline.textContent;
-// TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion.
         tagline.textContent = '';
         tagline.style.borderRight = '2px solid var(--verde-lima)';
         
@@ -215,7 +208,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 setTimeout(typeWriter, 80);
             } else {
                 setTimeout(function() {
-// TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion.
                     tagline.style.borderRight = 'none';
                 }, 1000);
             }
@@ -262,7 +254,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 }, index * 100);
             }
         });
-// TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion.
     }, {
         threshold: 0.2,
         rootMargin: '0px 0px -50px 0px'
@@ -303,7 +294,6 @@ document.addEventListener('DOMContentLoaded', function() {
     // STAR RATING (Estético)
     // ============================================
     const stars = document.querySelectorAll('.star');
-// TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion.
     const ratingText = document.getElementById('rating-text');
     const ratings = ['Mala', 'Regular', 'Buena', 'Muy buena', '¡Excelente!'];
     let currentRating = 0;
@@ -315,7 +305,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 stars.forEach(s => s.classList.remove('active'));
                 stars.forEach(s => {
                     if (parseInt(s.getAttribute('data-rating')) <= currentRating) {
-// TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion.
                         s.classList.add('active');
                     }
                 });
@@ -327,7 +316,6 @@ document.addEventListener('DOMContentLoaded', function() {
             star.addEventListener('mouseenter', function() {
                 const hoverRating = parseInt(this.getAttribute('data-rating'));
                 stars.forEach(s => {
-// TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion.
                     if (parseInt(s.getAttribute('data-rating')) <= hoverRating) {
                         s.style.color = 'var(--verde-lima)';
                         s.style.transform = 'scale(1.2)';
@@ -339,7 +327,6 @@ document.addEventListener('DOMContentLoaded', function() {
             });
 
             star.addEventListener('mouseleave', function() {
-// TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion.
                 stars.forEach(s => {
                     if (s.classList.contains('active')) {
                         s.style.color = 'var(--verde-lima)';
@@ -350,7 +337,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     }
                 });
             });
-// TeknoTech Services - Creadores y Dueños. Prohibido vender o modificar sin autorizacion.
         });
     }
 
