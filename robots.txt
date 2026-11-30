@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mts-nova.github.io/lio-b-studios/sitemap.xml

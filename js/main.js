@@ -4,26 +4,54 @@
 
 document.addEventListener('DOMContentLoaded', function() {
     // ============================================
-    // MOBILE MENU
+    // CACHED ELEMENTS
     // ============================================
+    const header = document.getElementById('header');
     const menuToggle = document.getElementById('menu-toggle');
     const nav = document.getElementById('nav');
     const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id]');
 
+    // ============================================
+    // SHARED SCROLL SCHEDULER
+    // All scroll-driven effects run in one rAF pass
+    // instead of four independent listeners/frames.
+    // ============================================
+    const scrollTasks = [];
+    let scrollTicking = false;
+
+    function scheduleScrollWork() {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(function() {
+            const scrollY = window.pageYOffset;
+            const viewportHeight = window.innerHeight;
+            for (let i = 0; i < scrollTasks.length; i++) {
+                scrollTasks[i](scrollY, viewportHeight);
+            }
+            scrollTicking = false;
+        });
+    }
+
+    window.addEventListener('scroll', scheduleScrollWork, { passive: true });
+
+    // ============================================
+    // MOBILE MENU
+    // ============================================
     if (menuToggle && nav) {
         menuToggle.addEventListener('click', function() {
-            nav.classList.toggle('active');
-            menuToggle.classList.toggle('active');
-            document.querySelector('.header').classList.toggle('nav-open');
-            document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
-            menuToggle.setAttribute('aria-expanded', nav.classList.contains('active'));
+            const isOpen = nav.classList.toggle('active');
+            menuToggle.classList.toggle('active', isOpen);
+            if (header) header.classList.toggle('nav-open', isOpen);
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+            menuToggle.setAttribute('aria-expanded', isOpen);
         });
 
         navLinks.forEach(link => {
             link.addEventListener('click', function() {
                 nav.classList.remove('active');
                 menuToggle.classList.remove('active');
-                document.querySelector('.header').classList.remove('nav-open');
+                if (header) header.classList.remove('nav-open');
                 document.body.style.overflow = '';
             });
         });
@@ -32,27 +60,11 @@ document.addEventListener('DOMContentLoaded', function() {
     // ============================================
     // HEADER SCROLL EFFECT
     // ============================================
-    const header = document.getElementById('header');
-    let lastScrollY = 0;
-    let ticking = false;
-
-    function updateHeader() {
-        const scrolled = window.pageYOffset;
-        if (scrolled > 80) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
-        }
-        lastScrollY = scrolled;
-        ticking = false;
+    if (header) {
+        scrollTasks.push(function(scrollY) {
+            header.classList.toggle('scrolled', scrollY > 80);
+        });
     }
-
-    window.addEventListener('scroll', function() {
-        if (!ticking) {
-            window.requestAnimationFrame(updateHeader);
-            ticking = true;
-        }
-    }, { passive: true });
 
     // ============================================
     // SMOOTH SCROLL
@@ -81,6 +93,7 @@ document.addEventListener('DOMContentLoaded', function() {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('revealed');
+                revealObserver.unobserve(entry.target);
             }
         });
     }, {
@@ -96,31 +109,33 @@ document.addEventListener('DOMContentLoaded', function() {
     // PARALLAX EFFECT ON HERO
     // ============================================
     const heroBg = document.querySelector('.hero-bg-img');
-    
+
     if (heroBg) {
-        let heroTicking = false;
-        window.addEventListener('scroll', function() {
-            if (!heroTicking) {
-                window.requestAnimationFrame(function() {
-                    const scrolled = window.pageYOffset;
-                    if (scrolled < window.innerHeight) {
-                        heroBg.style.transform = 'translateY(' + (scrolled * 0.3) + 'px) scale(1.1)';
-                    }
-                    heroTicking = false;
-                });
-                heroTicking = true;
+        scrollTasks.push(function(scrollY, viewportHeight) {
+            if (scrollY < viewportHeight) {
+                heroBg.style.transform = 'translateY(' + (scrollY * 0.3) + 'px) scale(1.1)';
             }
-        }, { passive: true });
+        });
     }
 
     // ============================================
     // LIGHTBOX FOR GALLERY
+    // El HTML usa .galeria-item; .gallery-item se
+    // mantiene por compatibilidad con versiones previas.
     // ============================================
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxClose = document.getElementById('lightbox-close');
 
-    document.querySelectorAll('.gallery-item').forEach(item => {
+    function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    const galleryItems = document.querySelectorAll('.gallery-item, .galeria-item');
+
+    galleryItems.forEach(item => {
         item.addEventListener('click', function() {
             const img = this.querySelector('img');
             if (img && lightbox && lightboxImg) {
@@ -133,75 +148,79 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     if (lightboxClose) {
-        lightboxClose.addEventListener('click', function() {
-            lightbox.classList.remove('active');
-            document.body.style.overflow = '';
-        });
+        lightboxClose.addEventListener('click', closeLightbox);
     }
 
     if (lightbox) {
         lightbox.addEventListener('click', function(e) {
-            if (e.target === lightbox) {
-                lightbox.classList.remove('active');
-                document.body.style.overflow = '';
-            }
+            if (e.target === lightbox) closeLightbox();
         });
     }
 
     // Close lightbox with Escape key
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape' && lightbox && lightbox.classList.contains('active')) {
-            lightbox.classList.remove('active');
-            document.body.style.overflow = '';
+            closeLightbox();
         }
     });
 
     // ============================================
     // ACTIVE NAV LINK ON SCROLL
+    // Section geometry is cached and only recomputed
+    // on resize/load, not on every animation frame.
     // ============================================
-    const sections = document.querySelectorAll('section[id]');
-    let navTicking = false;
+    let sectionBounds = [];
 
-    function updateActiveNav() {
-        var current = '';
-        var scrollPosition = window.pageYOffset + 150;
-
-        sections.forEach(function(section) {
-            var sectionTop = section.offsetTop;
-            var sectionHeight = section.clientHeight;
-
-            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                current = section.getAttribute('id');
-            }
+    function cacheSectionBounds() {
+        sectionBounds = Array.prototype.map.call(sections, function(section) {
+            return {
+                id: section.getAttribute('id'),
+                top: section.offsetTop,
+                height: section.clientHeight
+            };
         });
-
-        navLinks.forEach(function(link) {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === '#' + current) {
-                link.classList.add('active');
-            }
-        });
-        navTicking = false;
     }
 
-    window.addEventListener('scroll', function() {
-        if (!navTicking) {
-            window.requestAnimationFrame(updateActiveNav);
-            navTicking = true;
+    function updateActiveNav(scrollY) {
+        const scrollPosition = scrollY + 150;
+        let current = '';
+
+        for (let i = 0; i < sectionBounds.length; i++) {
+            const bounds = sectionBounds[i];
+            if (scrollPosition >= bounds.top && scrollPosition < bounds.top + bounds.height) {
+                current = bounds.id;
+            }
         }
-    }, { passive: true });
+
+        navLinks.forEach(function(link) {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+        });
+    }
+
+    if (sections.length) {
+        cacheSectionBounds();
+        scrollTasks.push(updateActiveNav);
+        window.addEventListener('resize', function() {
+            cacheSectionBounds();
+            scheduleScrollWork();
+        }, { passive: true });
+        window.addEventListener('load', function() {
+            cacheSectionBounds();
+            scheduleScrollWork();
+        }, { once: true });
+    }
 
     // ============================================
     // TYPED EFFECT FOR HERO TAGLINE
     // ============================================
-    var tagline = document.querySelector('.hero-tagline');
+    const tagline = document.querySelector('.hero-tagline');
     if (tagline) {
-        var text = tagline.textContent;
+        const text = tagline.textContent;
         tagline.textContent = '';
         tagline.style.borderRight = '2px solid var(--verde-lima)';
-        
-        var i = 0;
-        var typeWriter = function() {
+
+        let i = 0;
+        const typeWriter = function() {
             if (i < text.length) {
                 tagline.textContent += text.charAt(i);
                 i++;
@@ -212,7 +231,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }, 1000);
             }
         };
-        
+
         // Start typing after hero animation
         setTimeout(typeWriter, 1200);
     }
@@ -221,7 +240,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // VIDEO PLAYER
     // ============================================
     const mainVideo = document.getElementById('main-video');
-    
+
     if (mainVideo) {
         mainVideo.addEventListener('click', function() {
             if (this.paused) {
@@ -232,7 +251,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 this.pause();
             }
         });
-        
+
         mainVideo.addEventListener('error', function(e) {
             const error = e.target.error;
             if (error) {
@@ -245,13 +264,12 @@ document.addEventListener('DOMContentLoaded', function() {
     // SMOOTH REVEAL FOR TIMELINE ITEMS
     // ============================================
     const timelineItems = document.querySelectorAll('.timeline-item');
-    
+
     const timelineObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry, index) => {
             if (entry.isIntersecting) {
-                setTimeout(() => {
-                    entry.target.classList.add('revealed');
-                }, index * 100);
+                entry.target.classList.add('revealed');
+                timelineObserver.unobserve(entry.target);
             }
         });
     }, {
@@ -265,30 +283,32 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // ============================================
     // PARALLAX FOR GALLERY ITEMS
+    // Rect reads are batched before style writes so
+    // the browser is not forced into sync layouts.
     // ============================================
-    const galleryItems = document.querySelectorAll('.gallery-item');
-    let galleryTicking = false;
-    
-    function updateGalleryParallax() {
-        galleryItems.forEach(item => {
-            const rect = item.getBoundingClientRect();
-            const windowHeight = window.innerHeight;
-            
-            if (rect.top < windowHeight && rect.bottom > 0) {
-                const scrollPercent = (windowHeight - rect.top) / (windowHeight + rect.height);
-                const translateY = (scrollPercent - 0.5) * 20;
-                item.style.transform = `translateY(${translateY}px)`;
+    if (galleryItems.length) {
+        const parallaxData = [];
+
+        scrollTasks.push(function(scrollY, viewportHeight) {
+            parallaxData.length = 0;
+
+            for (let i = 0; i < galleryItems.length; i++) {
+                const item = galleryItems[i];
+                const rect = item.getBoundingClientRect();
+                if (rect.top < viewportHeight && rect.bottom > 0) {
+                    parallaxData.push({
+                        el: item,
+                        percent: (viewportHeight - rect.top) / (viewportHeight + rect.height)
+                    });
+                }
+            }
+
+            for (let i = 0; i < parallaxData.length; i++) {
+                const data = parallaxData[i];
+                data.el.style.transform = 'translateY(' + ((data.percent - 0.5) * 20) + 'px)';
             }
         });
-        galleryTicking = false;
     }
-
-    window.addEventListener('scroll', function() {
-        if (!galleryTicking) {
-            window.requestAnimationFrame(updateGalleryParallax);
-            galleryTicking = true;
-        }
-    }, { passive: true });
 
     // ============================================
     // STAR RATING (Estético)
@@ -296,17 +316,13 @@ document.addEventListener('DOMContentLoaded', function() {
     const stars = document.querySelectorAll('.star');
     const ratingText = document.getElementById('rating-text');
     const ratings = ['Mala', 'Regular', 'Buena', 'Muy buena', '¡Excelente!'];
-    let currentRating = 0;
 
     if (stars.length > 0) {
         stars.forEach(star => {
             star.addEventListener('click', function() {
-                currentRating = parseInt(this.getAttribute('data-rating'));
-                stars.forEach(s => s.classList.remove('active'));
+                const currentRating = parseInt(this.getAttribute('data-rating'));
                 stars.forEach(s => {
-                    if (parseInt(s.getAttribute('data-rating')) <= currentRating) {
-                        s.classList.add('active');
-                    }
+                    s.classList.toggle('active', parseInt(s.getAttribute('data-rating')) <= currentRating);
                 });
                 if (ratingText) {
                     ratingText.textContent = ratings[currentRating - 1];
@@ -316,43 +332,19 @@ document.addEventListener('DOMContentLoaded', function() {
             star.addEventListener('mouseenter', function() {
                 const hoverRating = parseInt(this.getAttribute('data-rating'));
                 stars.forEach(s => {
-                    if (parseInt(s.getAttribute('data-rating')) <= hoverRating) {
-                        s.style.color = 'var(--verde-lima)';
-                        s.style.transform = 'scale(1.2)';
-                    } else {
-                        s.style.color = '#ddd';
-                        s.style.transform = 'scale(1)';
-                    }
+                    const on = parseInt(s.getAttribute('data-rating')) <= hoverRating;
+                    s.style.color = on ? 'var(--verde-lima)' : '#ddd';
+                    s.style.transform = on ? 'scale(1.2)' : 'scale(1)';
                 });
             });
 
             star.addEventListener('mouseleave', function() {
                 stars.forEach(s => {
-                    if (s.classList.contains('active')) {
-                        s.style.color = 'var(--verde-lima)';
-                        s.style.transform = 'scale(1.15)';
-                    } else {
-                        s.style.color = '#ddd';
-                        s.style.transform = 'scale(1)';
-                    }
+                    const on = s.classList.contains('active');
+                    s.style.color = on ? 'var(--verde-lima)' : '#ddd';
+                    s.style.transform = on ? 'scale(1.15)' : 'scale(1)';
                 });
             });
         });
     }
-
-    // ============================================
-    // LOADING ANIMATION (Optional)
-    // ============================================
-    // You can uncomment this if you want a loading screen
-    /*
-    window.addEventListener('load', function() {
-        const loader = document.querySelector('.loader');
-        if (loader) {
-            loader.style.opacity = '0';
-            setTimeout(() => {
-                loader.style.display = 'none';
-            }, 500);
-        }
-    });
-    */
 });
