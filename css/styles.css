@@ -1686,13 +1686,13 @@ ul {
 
   .hero-portrait {
     position: relative;
-    width: 85%;
-    max-width: 300px;
-    height: 360px;
-    margin: 24px auto 0;
-    border-radius: 20px;
+    width: 100%;
+    max-width: none;
+    height: 380px;
+    margin: 24px 0 0;
+    border-radius: 0;
     overflow: hidden;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    box-shadow: none;
     flex-shrink: 0;
   }
 
@@ -1704,7 +1704,9 @@ ul {
   }
 
   .hero-portrait-gradient {
-    background: linear-gradient(to bottom, transparent 0%, transparent 60%, rgba(26, 31, 22, 0.6) 85%, #1a1f16 100%);
+    background:
+      linear-gradient(to bottom, #1a1f16 0%, rgba(26, 31, 22, 0.35) 14%, transparent 30%, transparent 65%, rgba(26, 31, 22, 0.7) 88%, #1a1f16 100%),
+      linear-gradient(to right, rgba(26, 31, 22, 0.55) 0%, transparent 18%, transparent 82%, rgba(26, 31, 22, 0.55) 100%);
   }
 
   .historia-grid,
@@ -1820,8 +1822,8 @@ ul {
   }
 
   .hero-portrait {
-    height: 300px;
-    width: 88%;
+    height: 320px;
+    width: 100%;
   }
 
   .historia-grid,
