@@ -106,19 +106,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // ============================================
-    // PARALLAX EFFECT ON HERO
-    // ============================================
-    const heroBg = document.querySelector('.hero-bg-img');
-
-    if (heroBg) {
-        scrollTasks.push(function(scrollY, viewportHeight) {
-            if (scrollY < viewportHeight) {
-                heroBg.style.transform = 'translateY(' + (scrollY * 0.3) + 'px) scale(1.1)';
-            }
-        });
-    }
-
-    // ============================================
     // LIGHTBOX FOR GALLERY
     // El HTML usa .galeria-item; .gallery-item se
     // mantiene por compatibilidad con versiones previas.
