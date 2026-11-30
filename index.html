@@ -41,6 +41,48 @@
     <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon.png">
     <link rel="stylesheet" href="css/styles.css">
+    <!-- Modo mantenimiento: decide desde mantenimiento.json antes de pintar el body -->
+    <script>
+    (function(){
+        var d=document,h=d.documentElement,listo=false;
+        var oculto=d.createElement('style');
+        oculto.textContent='html.mmt-pending,html.mmt-pending body{visibility:hidden;background:#1a1f16}';
+        h.classList.add('mmt-pending');d.head.appendChild(oculto);
+        function liberar(){if(listo)return;listo=true;h.classList.remove('mmt-pending');if(oculto.parentNode)oculto.parentNode.removeChild(oculto);}
+        function mostrar(mensaje){
+            if(listo)return;listo=true;
+            h.classList.remove('mmt-pending');h.classList.add('mmt-on');
+            if(oculto.parentNode)oculto.parentNode.removeChild(oculto);
+            h.style.overflow='hidden';if(d.body)d.body.style.overflow='hidden';
+            var css=d.createElement('style');
+            css.textContent=[
+                'html.mmt-on,html.mmt-on body{overflow:hidden!important}',
+                '#mmt-overlay{position:fixed;inset:0;z-index:100000;background:#1a1f16;color:#f4f6f0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:auto;font-family:Montserrat,\'Open Sans\',Arial,sans-serif}',
+                '#mmt-overlay *{box-sizing:border-box}',
+                '#mmt-overlay .mmt-card{width:100%;max-width:720px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,4vw,38px)}',
+                '#mmt-overlay .mmt-logos{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,32px);width:100%}',
+                '#mmt-overlay .mmt-logo{height:auto;object-fit:contain}',
+                '#mmt-overlay .mmt-liob{width:clamp(180px,42vw,340px)}',
+                '#mmt-overlay .mmt-fox{width:clamp(72px,17vw,130px)}',
+                '#mmt-overlay .mmt-x{color:#BCFD64;font-size:clamp(28px,6vw,52px);font-weight:600;line-height:1}',
+                '#mmt-overlay .mmt-line{width:64px;height:3px;border-radius:2px;background:#BCFD64;opacity:.85}',
+                '#mmt-overlay .mmt-msg{margin:0;max-width:36ch;color:#BCFD64;font-size:clamp(1rem,3.2vw,1.5rem);font-weight:600;line-height:1.5}',
+                '@media(max-width:380px){#mmt-overlay .mmt-liob{width:150px}#mmt-overlay .mmt-fox{width:64px}#mmt-overlay .mmt-x{font-size:24px}}'
+            ].join('');
+            var o=d.createElement('div');o.id='mmt-overlay';
+            o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Sitio en mantenimiento');
+            o.appendChild(css);
+            o.insertAdjacentHTML('beforeend','<div class="mmt-card"><div class="mmt-logos"><img class="mmt-logo mmt-liob" src="assets/images/logo-liob.png" alt="Lio B Studios" width="1536" height="1024"><span class="mmt-x" aria-hidden="true">&#215;</span><img class="mmt-logo mmt-fox" src="assets/images/logo-cinefox-transparente.png" alt="Cine Fox" width="200" height="200"></div><div class="mmt-line" aria-hidden="true"></div><p class="mmt-msg" role="status"></p></div>');
+            o.querySelector('.mmt-msg').textContent=mensaje;
+            h.appendChild(o);
+        }
+        setTimeout(liberar,2000);
+        fetch('mantenimiento.json',{cache:'no-store'})
+            .then(function(r){if(!r.ok)throw new Error('json');return r.json();})
+            .then(function(j){if(j&&j.activo===true&&typeof j.mensaje==='string')mostrar(j.mensaje);else liberar();})
+            .catch(liberar);
+    })();
+    </script>
 </head>
 <body>
     <!-- Skip to Content - Accessibility -->

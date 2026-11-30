@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es-AR" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1f16">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Mantenimiento | Lio B Studios × Cine Fox</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *,*::before,*::after{box-sizing:border-box}
+        html,body{margin:0;padding:0;height:100%;background:#1a1f16;overflow:hidden}
+        body{display:flex;align-items:center;justify-content:center;padding:24px;color:#f4f6f0;font-family:Montserrat,'Open Sans',Arial,sans-serif;text-align:center}
+        .mmt-overlay{width:100%;max-width:720px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,4vw,38px)}
+        .mmt-logos{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,32px);flex-wrap:nowrap;width:100%}
+        .mmt-logo{display:block;height:auto;object-fit:contain}
+        .mmt-logo-liob{width:clamp(180px,42vw,340px)}
+        .mmt-logo-cinefox{width:clamp(72px,17vw,130px)}
+        .mmt-x{color:#BCFD64;font-size:clamp(28px,6vw,52px);font-weight:600;line-height:1}
+        .mmt-message{margin:0;max-width:36ch;color:#BCFD64;font-size:clamp(1rem,3.2vw,1.5rem);font-weight:600;line-height:1.5;letter-spacing:.01em}
+        .mmt-line{width:64px;height:3px;border-radius:2px;background:#BCFD64;opacity:.85}
+        @media (max-width:380px){.mmt-logo-liob{width:150px}.mmt-logo-cinefox{width:64px}.mmt-x{font-size:24px}}
+    </style>
+</head>
+<body>
+    <main class="mmt-overlay" role="main" aria-label="Sitio en mantenimiento">
+        <div class="mmt-logos" aria-label="Lio B Studios y Cine Fox">
+            <img class="mmt-logo mmt-logo-liob" src="assets/images/logo-liob.png" alt="Lio B Studios" width="1536" height="1024">
+            <span class="mmt-x" aria-hidden="true">&#215;</span>
+            <img class="mmt-logo mmt-logo-cinefox" src="assets/images/logo-cinefox-transparente.png" alt="Cine Fox" width="200" height="200">
+        </div>
+        <div class="mmt-line" aria-hidden="true"></div>
+        <p class="mmt-message" role="status">Estamos haciendo mantenimiento, por favor acceda luego</p>
+    </main>
+</body>
+</html>
