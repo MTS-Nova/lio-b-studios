@@ -435,7 +435,7 @@ ul {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center center;
 }
 
 .hero-portrait-gradient {
@@ -457,7 +457,7 @@ ul {
 .hero-buttons {
   display: flex;
   gap: 16px;
-  padding-bottom: 40px;
+  padding-bottom: 15px;
   flex-wrap: wrap;
   animation: fadeInUp 0.8s 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
   position: relative;
@@ -471,6 +471,7 @@ ul {
   justify-content: center;
   gap: 8px;
   padding: 14px 32px;
+  padding-bottom: 15px;
   font-family: var(--font-title);
   font-size: 0.85rem;
   font-weight: 700;
@@ -1561,6 +1562,11 @@ ul {
   letter-spacing: 0.5px;
 }
 
+.galeria-item img {
+  object-fit: contain;
+  padding: 8px;
+}
+
 /* === 24. Responsive === */
 @media (max-width: 1024px) {
   .projects-grid {
@@ -1678,10 +1684,15 @@ ul {
   }
 
   .hero {
+    min-height: 0;
     overflow: visible;
     flex-direction: column;
     justify-content: center;
-    padding-bottom: 40px;
+    padding-bottom: 0;
+  }
+
+  .hero-buttons {
+    padding-bottom: 0;
   }
 
   .hero-portrait {
@@ -1689,7 +1700,7 @@ ul {
     width: 100%;
     max-width: none;
     height: 280px;
-    margin: 16px 0 0;
+    margin: 15px 0 0;
     border-radius: 0;
     overflow: hidden;
     box-shadow: none;
@@ -1810,6 +1821,7 @@ ul {
   .hero-buttons {
     flex-direction: column;
     gap: 12px;
+    padding-bottom: 0;
   }
 
   .btn {
@@ -1953,6 +1965,16 @@ ul {
 
   .rating-text {
     font-size: 0.9rem;
+  }
+
+  /* En celulares, mostrar completa la foto vertical de la última tarjeta de galería. */
+  #galeria .galeria-item:last-child {
+    aspect-ratio: 1169 / 2067;
+  }
+
+  #galeria .galeria-item:last-child img {
+    object-fit: contain;
+    object-position: top center;
   }
 }
 
