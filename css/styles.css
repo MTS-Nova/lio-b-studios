@@ -2162,19 +2162,3 @@ button:focus-visible {
   border-radius: 4px;
 }
 
-/* === Skip to Content (Accessibility) === */
-.skip-link {
-  position: absolute;
-  top: -40px;
-  left: 0;
-  background: var(--verde-lima);
-  color: var(--negro-grafito);
-  padding: 8px 16px;
-  z-index: 10001;
-  font-weight: 600;
-  transition: top 0.3s;
-}
-
-.skip-link:focus {
-  top: 0;
-}
