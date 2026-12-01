@@ -1841,6 +1841,14 @@ ul {
     max-width: 360px;
   }
 
+  #futuro {
+    padding-bottom: 16px;
+  }
+
+  #inspiracion {
+    padding-top: 16px;
+  }
+
   #futuro .historia-text {
     order: 1;
   }
