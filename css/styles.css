@@ -1863,6 +1863,28 @@ ul {
     padding-top: 16px;
   }
 
+  #cine .historia-image,
+  #cine .image-frame {
+    width: calc(100% + 48px);
+    margin-left: -24px;
+    margin-right: -24px;
+    max-width: none;
+  }
+
+  #cine .historia-img {
+    width: 100%;
+    max-width: none;
+    border-radius: 0;
+  }
+
+  #cine .image-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(26, 31, 22, 0.55) 0%, transparent 14%, transparent 86%, rgba(26, 31, 22, 0.55) 100%);
+  }
+
   #inspiracion .historia-image,
   #inspiracion .image-frame {
     width: calc(100% + 48px);
