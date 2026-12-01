@@ -1,0 +1,221 @@
+name: Seguridad - bloqueo ante push no autorizado
+
+# Se dispara en pushes a master y en borrados de la rama master.
+# NO se incluye pull_request: desde forks no tendría permisos de escritura y generaría ruido.
+on:
+  push:
+    branches: [master]
+  delete:
+
+# Necesario para poder hacer force-push de la clausura a master.
+permissions:
+  contents: write
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    # Doble protección contra bucles: el bot nunca ejecuta el bloqueo
+    # (además, los pushes con GITHUB_TOKEN no disparan nuevos workflows).
+    # En el evento delete solo actuamos si se borró la rama master (no tags u otras ramas).
+    if: github.actor != 'github-actions[bot]' && (github.event_name != 'delete' || github.event.ref == 'master')
+
+    steps:
+      - name: Verificar actor del push
+        id: auth
+        env:
+          ACTOR: ${{ github.actor }}
+        run: |
+          case "$ACTOR" in
+            MTS-Nova|teknotechoficial)
+              echo "autorizado=true" >> "$GITHUB_OUTPUT"
+              echo "OK: push autorizado de '$ACTOR'. No se aplica bloqueo."
+              ;;
+            *)
+              echo "autorizado=false" >> "$GITHUB_OUTPUT"
+              echo "ALERTA: actor NO autorizado '$ACTOR'. Se iniciará la clausura."
+              ;;
+          esac
+
+      - name: Checkout de master
+        if: steps.auth.outputs.autorizado == 'false'
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Registrar datos del incidente
+        if: steps.auth.outputs.autorizado == 'false'
+        env:
+          ACTOR: ${{ github.actor }}
+          CAMBIO_TIMESTAMP: ${{ github.event.head_commit.timestamp || github.event.repository.pushed_at || 'no disponible' }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message || '(evento delete - sin mensaje de commit)' }}
+        run: |
+          echo "Actor del evento: $ACTOR"
+          echo "Fecha/hora UTC del cambio: $CAMBIO_TIMESTAMP"
+          echo "Mensaje del commit: $COMMIT_MESSAGE"
+          # Los valores se entregan a los pasos siguientes por env:, nunca se escriben a $GITHUB_ENV.
+
+      - name: Crear commit órphano de clausura (sin historial con código)
+        if: steps.auth.outputs.autorizado == 'false'
+        run: |
+          set -euo pipefail
+          # Copiamos el bundle fuera del repo ANTES de borrar, porque .security también se elimina.
+          TMP_BUNDLE="$(mktemp -d)"
+          cp -a .security/clausura/. "$TMP_BUNDLE/"
+
+          # Historial nuevo: el código del atacante y su historial quedan fuera de master.
+          git checkout --orphan clausura-tmp
+          git rm -rf --cached .
+
+          # Conservar únicamente .github/workflows/seguridad.yml del directorio .github.
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '.github' -exec rm -rf -- {} +
+          find .github -mindepth 1 ! -path './.github/workflows' ! -path './.github/workflows/seguridad.yml' -exec rm -rf -- {} +
+
+          # Solo index.html + isotipo.png en la raíz (más el workflow monitor).
+          cp -a "$TMP_BUNDLE/." ./
+          rm -rf "$TMP_BUNDLE"
+          test -f index.html
+          test -f isotipo.png
+          test -f .github/workflows/seguridad.yml
+          ls -la
+
+      - name: Publicar clausura con force-push a master
+        if: steps.auth.outputs.autorizado == 'false'
+        run: |
+          set -euo pipefail
+          git config user.name "M.T.S. Nova Security"
+          git config user.email "seguridad@mtsnova.local"
+          git add -A
+          git commit -m "chore(security): clausura automática por push no autorizado"
+          git push --force origin clausura-tmp:master
+          echo "master publicado: commit órfano, sin código fuente ni historial anterior."
+
+      - name: Verificar clausura en GitHub Pages
+        id: pages
+        if: steps.auth.outputs.autorizado == 'false'
+        run: |
+          set -euo pipefail
+          URL="https://mts-nova.github.io/lio-b-studios/?v=${GITHUB_RUN_ID}"
+          for intento in 1 2 3 4 5 6; do
+            if curl -fsSL --max-time 20 "$URL" -o /tmp/mts-pages.html 2>/dev/null \
+               && grep -qi 'SITIO WEB CLAUSURADO' /tmp/mts-pages.html; then
+              echo "verificado=true" >> "$GITHUB_OUTPUT"
+              echo "OK: pantalla de clausura confirmada en GitHub Pages."
+              exit 0
+            fi
+            echo "Intento $intento: Pages aún no refleja la clausura; reintentando..."
+            sleep 20
+          done
+          echo "verificado=false" >> "$GITHUB_OUTPUT"
+          echo "ADVERTENCIA: no se pudo confirmar la clausura en Pages; se enviará el correo con verificación pendiente."
+
+      # Decisión de implementación: nodemailer instalado en un directorio temporal
+      # en lugar de una action de terceros. STARTTLS explícito (secure: false +
+      # requireTLS: true) y sin depender de los inputs de dawidd6/action-send-mail@v3.
+      # Todos los datos del incidente viajan por env: (nunca interpolados en el código),
+      # así que un mensaje de commit no puede forjar variables de entorno.
+      - name: Enviar correos URGENTES (admin completo / cliente sin datos internos)
+        if: steps.auth.outputs.autorizado == 'false'
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          ACTOR: ${{ github.actor }}
+          CAMBIO_TIMESTAMP: ${{ github.event.head_commit.timestamp || github.event.repository.pushed_at || 'no disponible' }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message || '(evento delete - sin mensaje de commit)' }}
+          CLIENTE_EMAIL: ${{ secrets.CLIENTE_EMAIL || 'contacto@liobstudios.com' }}
+          PAGES_VERIFICADO: ${{ steps.pages.outputs.verificado }}
+        run: |
+          set -euo pipefail
+          MAIL_DIR="$(mktemp -d)"
+          cd "$MAIL_DIR"
+          npm init -y >/dev/null 2>&1
+          npm install --silent nodemailer@6
+
+          cat > enviar.js <<'MTS_JS_EOF'
+          const nodemailer = require('nodemailer');
+
+          const user = process.env.SMTP_USER;
+          const pass = process.env.SMTP_PASS;
+          if (!user || !pass) {
+            console.error('ERROR: faltan los secrets SMTP_USER / SMTP_PASS del repositorio.');
+            process.exit(1);
+          }
+
+          const clienteEmail = process.env.CLIENTE_EMAIL || 'contacto@liobstudios.com';
+          const verificado = process.env.PAGES_VERIFICADO === 'true';
+          const subject = '🚨 URGENTE — Sitio BLOQUEADO: Lio B Studios';
+          const cambio = process.env.CAMBIO_TIMESTAMP || 'no disponible';
+          const bloqueo = process.env.BLOCK_AT || 'no disponible';
+          const estadoPages = verificado
+            ? 'La pantalla de clausura YA ESTÁ ACTIVA y verificada en GitHub Pages (solo index.html + isotipo.png en la raíz, sin código fuente).'
+            : 'La clausura ya fue publicada en master, pero la verificación en GitHub Pages quedó PENDIENTE (puede tardar unos minutos en propagarse).';
+
+          // ADMIN: incluye actor y mensaje de commit sin sanitizar (información interna).
+          const adminBody = [
+            'ESTADO: BLOQUEADO',
+            '',
+            'Cliente: Lio B Studios',
+            `Fecha/hora del cambio (commit del push, UTC): ${cambio}`,
+            `Fecha/hora del bloqueo (UTC): ${bloqueo}`,
+            `Quién hizo el push (actor de GitHub): ${process.env.ACTOR}`,
+            `Mensaje del commit (qué cambió, textual): ${process.env.COMMIT_MESSAGE}`,
+            '',
+            estadoPages,
+            'Repositorio: MTS-Nova/lio-b-studios (rama master).',
+            'El master publicado es un commit órfano: sin código fuente ni historial anterior.',
+            'Para restaurar: reemplazar master desde una copia de confianza con un push de MTS-Nova o teknotechoficial.'
+          ].join('\n');
+
+          // CLIENTE: resumen neutral. Sin actor de GitHub ni mensaje de commit crudo.
+          const clienteBody = [
+            'ESTADO: BLOQUEADO',
+            '',
+            'Cliente: Lio B Studios',
+            `Fecha/hora del cambio (UTC): ${cambio}`,
+            `Fecha/hora del bloqueo (UTC): ${bloqueo}`,
+            'Qué cambió: se detectó una modificación no autorizada en el sitio y se aplicó el protocolo de clausura preventiva.',
+            '',
+            estadoPages,
+            'El sitio publicado contiene únicamente la pantalla de clausura, sin código fuente.',
+            'Si necesitás más información, contactá a teknotech.oficial@gmail.com.'
+          ].join('\n');
+
+          async function main() {
+            const transporter = nodemailer.createTransport({
+              host: 'smtp.gmail.com',
+              port: 587,
+              secure: false,     // puerto 587 => STARTTLS
+              requireTLS: true,  // falla si el servidor no ofrece STARTTLS
+              auth: { user, pass }
+            });
+            const from = '"M.T.S. Nova Security" <' + user + '>';
+
+            await transporter.sendMail({
+              from,
+              to: 'teknotech.oficial@gmail.com',
+              subject,
+              text: adminBody
+            });
+            console.log('Correo ADMIN enviado (actor + mensaje del commit incluidos).');
+
+            await transporter.sendMail({
+              from,
+              to: clienteEmail,
+              subject,
+              text: clienteBody
+            });
+            console.log(`Correo CLIENTE enviado a ${clienteEmail} (resumen neutral, sin datos internos).`);
+          }
+
+          main().then(() => {
+            console.log(`Verificación Pages: ${verificado ? 'confirmada' : 'pendiente'}`);
+            process.exit(0);
+          }).catch((err) => {
+            console.error('ERROR al enviar los correos: ' + err.message);
+            process.exit(1);
+          });
+          MTS_JS_EOF
+
+          export BLOCK_AT="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          node enviar.js
+          rm -rf "$MAIL_DIR"
