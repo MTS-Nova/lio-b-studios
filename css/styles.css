@@ -1852,6 +1852,11 @@ ul {
 
   #inspiracion {
     padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  #galeria {
+    padding-top: 16px;
   }
 
   #inspiracion .historia-image,
