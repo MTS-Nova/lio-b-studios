@@ -1863,6 +1863,14 @@ ul {
     padding-top: 16px;
   }
 
+  #cine .historia-text {
+    order: 1;
+  }
+
+  #cine .historia-image {
+    order: 2;
+  }
+
   #cine .historia-image,
   #cine .image-frame {
     width: calc(100% + 48px);
