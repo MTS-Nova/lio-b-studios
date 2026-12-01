@@ -1841,6 +1841,14 @@ ul {
     max-width: 360px;
   }
 
+  #futuro .historia-text {
+    order: 1;
+  }
+
+  #futuro .historia-image {
+    order: 2;
+  }
+
   #futuro .historia-image,
   #futuro .image-frame {
     width: calc(100% + 48px);
