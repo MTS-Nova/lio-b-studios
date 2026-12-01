@@ -1,0 +1,17 @@
+{
+  "name": "lio-b-studios",
+  "version": "1.0.0",
+  "description": "Landing page de Lio B Studios - Productora audiovisual",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "lio b studios",
+    "productora audiovisual",
+    "landing page"
+  ],
+  "author": "Lio B Studios",
+  "license": "ISC"
+}
