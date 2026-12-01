@@ -1840,12 +1840,17 @@ ul {
   }
 
   #cinefox .historia-img {
-    width: 100%;
-    max-width: 360px;
+    width: 300px;
+    max-width: 100%;
+    height: auto;
   }
 
   #cinefox {
     padding-bottom: 16px;
+  }
+
+  .footer-logo-img {
+    height: 190px;
   }
 
   #futuro {
@@ -2064,10 +2069,6 @@ ul {
 
   .image-frame-no-bg {
     padding: 30px;
-  }
-
-  .footer-logo-img {
-    height: 190px;
   }
 }
 
