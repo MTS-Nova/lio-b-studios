@@ -1841,7 +1841,12 @@ ul {
     max-width: 360px;
   }
 
+  #cinefox {
+    padding-bottom: 16px;
+  }
+
   #futuro {
+    padding-top: 16px;
     padding-bottom: 16px;
   }
 
