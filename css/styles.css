@@ -1873,16 +1873,15 @@ ul {
 
   #cine .historia-image,
   #cine .image-frame {
-    width: calc(100% + 48px);
-    margin-left: -24px;
-    margin-right: -24px;
-    max-width: none;
+    width: 280px;
+    max-width: 100%;
+    margin: 0 auto;
   }
 
   #cine .historia-img {
     width: 100%;
     max-width: none;
-    height: 400px;
+    height: 360px;
     object-fit: cover;
     object-position: center 25%;
     border-radius: 0;
@@ -1893,21 +1892,20 @@ ul {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(to bottom, rgba(26, 31, 22, 0.8) 0%, transparent 28%, transparent 72%, rgba(26, 31, 22, 0.8) 100%);
+    background: linear-gradient(to right, #fff 0%, transparent 18%, transparent 82%, #fff 100%);
   }
 
   #inspiracion .historia-image,
   #inspiracion .image-frame {
-    width: calc(100% + 48px);
-    margin-left: -24px;
-    margin-right: -24px;
-    max-width: none;
+    width: 280px;
+    max-width: 100%;
+    margin: 0 auto;
   }
 
   #inspiracion .historia-img {
     width: 100%;
     max-width: none;
-    height: 400px;
+    height: 360px;
     object-fit: cover;
     object-position: center 25%;
     border-radius: 0;
@@ -1918,7 +1916,7 @@ ul {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(to bottom, rgba(26, 31, 22, 0.8) 0%, transparent 28%, transparent 72%, rgba(26, 31, 22, 0.8) 100%);
+    background: linear-gradient(to right, #fff 0%, transparent 18%, transparent 82%, #fff 100%);
   }
 
   #futuro .historia-text {
@@ -1931,16 +1929,15 @@ ul {
 
   #futuro .historia-image,
   #futuro .image-frame {
-    width: calc(100% + 48px);
-    margin-left: -24px;
-    margin-right: -24px;
-    max-width: none;
+    width: 280px;
+    max-width: 100%;
+    margin: 0 auto;
   }
 
   #futuro .historia-img {
     width: 100%;
     max-width: none;
-    height: 400px;
+    height: 360px;
     object-fit: cover;
     object-position: center 25%;
     border-radius: 0;
@@ -1951,7 +1948,7 @@ ul {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(to bottom, rgba(26, 31, 22, 0.8) 0%, transparent 28%, transparent 72%, rgba(26, 31, 22, 0.8) 100%);
+    background: linear-gradient(to right, #fff 0%, transparent 18%, transparent 82%, #fff 100%);
   }
 
   .historia-grid,
