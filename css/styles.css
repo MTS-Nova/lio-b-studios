@@ -1468,7 +1468,7 @@ ul {
 }
 
 .galeria-item:hover img {
-  transform: scale(1.03);
+  transform: scale(1.06);
 }
 
 .galeria-overlay {
@@ -1563,8 +1563,8 @@ ul {
 }
 
 .galeria-item img {
-  object-fit: contain;
-  padding: 8px;
+  object-fit: cover;
+  padding: 0;
 }
 
 /* === 24. Responsive === */
