@@ -1882,6 +1882,9 @@ ul {
   #cine .historia-img {
     width: 100%;
     max-width: none;
+    height: 400px;
+    object-fit: cover;
+    object-position: center 25%;
     border-radius: 0;
   }
 
@@ -1904,6 +1907,9 @@ ul {
   #inspiracion .historia-img {
     width: 100%;
     max-width: none;
+    height: 400px;
+    object-fit: cover;
+    object-position: center 25%;
     border-radius: 0;
   }
 
@@ -1934,6 +1940,9 @@ ul {
   #futuro .historia-img {
     width: 100%;
     max-width: none;
+    height: 400px;
+    object-fit: cover;
+    object-position: center 25%;
     border-radius: 0;
   }
 
