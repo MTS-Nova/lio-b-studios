@@ -1836,6 +1836,11 @@ ul {
     width: 100%;
   }
 
+  #cinefox .historia-img {
+    width: 100%;
+    max-width: 360px;
+  }
+
   .historia-grid,
   .mision-grid {
     gap: 30px;
